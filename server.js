@@ -56,4 +56,4 @@ app.delete("/students/:id", (req, res) => {
 app.listen(4000, () => {
     console.log("Server running on port 3000");
 });
-console.log("Student CRUD API is active");
+console.log("Student CRUD API is active throughout the day!");
