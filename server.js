@@ -8,12 +8,20 @@ let students = [
     { id: 2, name: "Sara", marks: 90 }
 ];
 
-// ▶️ GET – Fetch all students
 app.get("/students", (req, res) => {
     res.json(students);
 });
+app.get("/students/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+    const student = students.find(s => s.id === id);
 
-// ▶️ POST – Add new student
+    if (!student) {
+        return res.status(404).json({ message: "Student not found" });
+    }
+
+    res.json(student);
+});
+
 app.post("/students", (req, res) => {
     const newStudent = {
         id: students.length + 1,
@@ -45,8 +53,7 @@ app.delete("/students/:id", (req, res) => {
 });
 
 // ▶️ Start server
-app.listen(3000, () => {
+app.listen(4000, () => {
     console.log("Server running on port 3000");
 });
 console.log("Student CRUD API is active");
-
